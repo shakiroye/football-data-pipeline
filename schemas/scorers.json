@@ -1,0 +1,21 @@
+[
+  { "name": "competition_code",   "type": "STRING",    "mode": "REQUIRED" },
+  { "name": "competition_name",   "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "season_id",          "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "season_start_date",  "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "season_end_date",    "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "player_id",          "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "player_name",        "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "player_first_name",  "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "player_last_name",   "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "player_nationality", "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "player_dob",         "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "player_position",    "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "team_id",            "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "team_name",          "type": "STRING",    "mode": "NULLABLE" },
+  { "name": "goals",              "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "assists",            "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "penalties",          "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "played_matches",     "type": "INTEGER",   "mode": "NULLABLE" },
+  { "name": "loaded_at",          "type": "TIMESTAMP", "mode": "REQUIRED" }
+]

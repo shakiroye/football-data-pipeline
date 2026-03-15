@@ -1,0 +1,44 @@
+steps:
+  # Step 1: Build the Docker image
+  - name: "gcr.io/cloud-builders/docker"
+    id: build
+    args:
+      - build
+      - --tag
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/football-pipeline:${SHORT_SHA}"
+      - --tag
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/football-pipeline:latest"
+      - .
+
+  # Step 2: Push the image to Artifact Registry
+  - name: "gcr.io/cloud-builders/docker"
+    id: push
+    waitFor: [build]
+    args:
+      - push
+      - "--all-tags"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/football-pipeline"
+
+  # Step 3: Deploy the new image to Cloud Run
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    id: deploy
+    waitFor: [push]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - football-pipeline
+      - --image
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/football-pipeline:${SHORT_SHA}"
+      - --region
+      - "${_REGION}"
+      - --platform
+      - managed
+      - --no-allow-unauthenticated
+
+substitutions:
+  _REGION: europe-west1
+  _AR_REPO: football-pipeline
+
+options:
+  logging: CLOUD_LOGGING_ONLY

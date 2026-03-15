@@ -1,0 +1,6 @@
+project_id       = "gcp-project-id"
+region           = "europe-west1"
+bq_location      = "EU"
+football_api_key = "football-data-api-key"
+# pipeline_image is set after the first Docker build + push
+# pipeline_image = "europe-west1-docker.pkg.dev/project/football-pipeline/football-pipeline:latest"
